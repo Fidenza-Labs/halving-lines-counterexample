@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the paper when using the mathematical results or the 30-point construction."
+type: software
+title: "Verification code for A 30-point counterexample to the Aichholzer–García–Orden–Ramos conjecture"
+authors:
+  - family-names: "Salmaci"
+    given-names: "Anthony"
+license: MIT
+repository-code: "https://github.com/Fidenza-Labs/halving-lines-counterexample"
+keywords:
+  - halving lines
+  - rectilinear crossing number
+  - discrete geometry
+preferred-citation:
+  type: report
+  title: "A 30-point counterexample to the Aichholzer–García–Orden–Ramos conjecture"
+  authors:
+    - family-names: "Salmaci"
+      given-names: "Anthony"
+  year: 2026
+  url: "https://github.com/Fidenza-Labs/halving-lines-counterexample/blob/main/halving-lines-counterexample.pdf"

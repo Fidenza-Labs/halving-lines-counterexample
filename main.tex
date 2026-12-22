@@ -1,0 +1,308 @@
+% Compile with Tectonic or run LaTeX twice. No external files are required.
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={A 30-point counterexample to the Aichholzer–García–Orden–Ramos conjecture},
+  pdfauthor={Anthony Salmaci},
+  pdfsubject={Minimizing rectilinear crossings need not maximize halving lines},
+  pdfkeywords={halving lines, rectilinear crossing number, k-edges, discrete geometry}}
+\setlength{\textwidth}{425pt}
+\setlength{\textheight}{659pt}
+\setlength{\oddsidemargin}{\dimexpr(\paperwidth-\textwidth)/2-1in\relax}
+\setlength{\evensidemargin}{\oddsidemargin}
+\setlength{\topmargin}{-25pt}
+\setlength{\headheight}{12pt}
+\setlength{\headsep}{21pt}
+\setlength{\footskip}{32pt}
+\setlength{\parindent}{1.35em}
+\setlength{\emergencystretch}{1em}
+\linespread{1.04}
+\raggedbottom
+\pagestyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\crn}{\overline{\mathrm{cr}}}
+\title{A 30-point counterexample to the\\Aichholzer--Garc\'ia--Orden--Ramos conjecture}
+\author{Anthony Salmaci}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We exhibit 30 points in the plane, no three collinear, that determine
+70 halving lines. Every rectilinear drawing of $K_{30}$ with the minimum
+of $9{,}726$ crossings has exactly 69 halving lines. This disproves the
+conjecture of Aichholzer, Garc\'ia, Orden and Ramos that minimizing
+the number of crossings always maximizes the number of halving
+lines. We give integer coordinates for the counterexample.
+\end{abstract}
+
+\section{Introduction}
+Let $P$ be a set of $n$ points in the plane, no three collinear. Joining
+every pair by a segment gives a rectilinear drawing of $K_n$. Write $c(P)$
+for the number of unordered pairs of edges that cross in their relative
+interiors. A line through two points of $P$ is a
+\emph{halving line} if the numbers of points in its two open half-planes
+differ by at most one. Denote the number of such lines by $h(P)$, and put
+\[
+  \crn(K_n)=\min_{|P|=n} c(P), \qquad H_n=\max_{|P|=n} h(P),
+\]
+where both extrema range over sets in general position.
+
+Aichholzer, Garc\'ia, Orden and Ramos~\cite[\S4]{AGOR} asked whether
+\begin{equation}\label{eq:question}
+   c(P)=\crn(K_n) \quad\Longrightarrow\quad h(P)=H_n.
+\end{equation}
+Rodrigo, L\'opez, Magistrali and Alonso~\cite[Conjecture~1]{RLMA}
+formulated this implication as a conjecture. For $n=30$, Cetina, Hern\'andez-V\'elez, Lea\~nos and
+Villalobos~\cite[Theorem~2]{CHLV} proved that $\crn(K_{30})=9{,}726$.
+The bounds in Table~2 of the preprint by \'Abrego et al.~\cite{ACFLS}
+are \mbox{$69\le H_{30}\le72$}. Rodrigo and L\'opez~\cite[\S4]{RL}
+suggested looking for improved constructions on 28 and 30 points.
+
+\begin{theorem}\label{thm:main}
+There exist $30$-point sets $A,B\subset\mathbf{Z}^2$ in general
+position such that
+\[
+  \bigl(c(A),h(A)\bigr)=(9{,}726,69), \qquad
+  \bigl(c(B),h(B)\bigr)=(9{,}758,70).
+\]
+In particular, \eqref{eq:question} fails for $n=30$.
+\end{theorem}
+
+Combining the construction of $B$ with the upper bound
+of~\cite{ACFLS} gives $70\le H_{30}\le72$. In
+Section~\ref{sec:extremal} we show that no rectilinear drawing of
+$K_{30}$ attains both extrema.
+
+\newpage
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+The coordinates of $A$ and $B$ appear in Table~\ref{tab:points} of
+Appendix~\ref{app:points}. We use the drawing $A$ from Chappell's
+archive~\cite{C}. For either set, write $p_i=(x_i,y_i)$ for the point
+with label $i$ and put
+\[
+  D_{ijk}=(x_j-x_i)(y_k-y_i)-(y_j-y_i)(x_k-x_i).
+\]
+Over the $4{,}060$ triples $i<j<k$, the minimum of $|D_{ijk}|$ is
+$2$ for $A$ and $74$ for $B$. Thus both configurations are in general
+position.
+
+For $i<j$, let $L_{ij}$ count the indices $k$ for which $D_{ijk}>0$.
+The line directed from $p_i$ to $p_j$ has $L_{ij}$ points on its left
+and $28-L_{ij}$ on its right.
+The pair is an \emph{$s$-edge} if the smaller of these two counts
+equals $s$. Thus the number of $s$-edges is
+\begin{equation}\label{eq:counts}
+ e_s(P)=\#\{(i,j):1\le i<j\le30,\ \min(L_{ij},28-L_{ij})=s\}.
+\end{equation}
+Since no three points are collinear, distinct pairs determine distinct lines. In particular, $e_{14}(P)=h(P)$.
+Evaluating \eqref{eq:counts} for all $435$ pairs gives Table~\ref{tab:counts}.
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{15}{r}@{}}
+\hline
+$s$ &0&1&2&3&4&5&6&7&8&9&10&11&12&13&14\\
+\hline
+$e_s(A)$ &3&6&9&12&15&18&21&24&27&30&36&42&48&75&69\\
+$e_s(B)$ &3&6&9&12&15&18&21&24&27&31&36&42&51&70&70\\
+\hline
+\end{tabular*}
+\caption{Numbers of $s$-edges in the two configurations.}\label{tab:counts}
+\end{table}
+
+\noindent
+For $30$ points the crossing identity~\cite[Eq.~(3)]{ACFLS} becomes
+\begin{equation}\label{eq:cross}
+ c(P)=3\binom{30}{4}-\sum_{s=0}^{14}s(28-s)e_s(P).
+\end{equation}
+Indeed, the line through an $s$-edge separates $s(28-s)$ unordered
+pairs of other points. A convex quadrilateral contributes two such
+separations, one for each diagonal. If one point lies inside the triangle
+formed by the other three, the lines joining it to the three vertices
+give three separations. Only convex quadruples contribute crossings,
+one each. Summing over all quadruples proves \eqref{eq:cross}.
+
+Substituting the rows of Table~\ref{tab:counts} into \eqref{eq:cross}
+gives
+\[
+ c(A)=82{,}215-72{,}489=9{,}726,\qquad
+ c(B)=82{,}215-72{,}457=9{,}758.
+\]
+By the theorem of Cetina et al.~\cite{CHLV}, $A$ attains the minimum
+crossing number. The last column of Table~\ref{tab:counts} gives
+$h(A)=69<70=h(B)$, proving Theorem~\ref{thm:main}.\qed
+
+\paragraph{Construction of the second configuration.}
+For each halving pair we recorded which points lie on either side of
+its line. If a point $q$ passes through the interior of a halving
+segment $pr$ and no other triple changes orientation, the halving
+edge $pr$ is replaced by $pq$ and $qr$. We used this change and its
+inverse as combinatorial moves. In the sequence that led to $B$,
+the count fell from 69 to 68 and returned to 69 six times before a
+final move raised it to 70. We then solved the orientation
+inequalities for this final pattern numerically and rounded the
+rescaled coordinates to obtain $B$. The proof requires no geometric
+realization of the intermediate patterns.
+
+\newpage
+\section{Halving lines at the crossing minimum}\label{sec:extremal}
+In their proof of the rectilinear crossing number of $K_{30}$, Cetina et al.~\cite[\S5]{CHLV}
+obtain $N_{15}=69$, where $N_{15}$ counts the halving lines of a
+crossing minimizer. We give a short deduction from the known crossing
+number and two bounds on $s$-edges.
+
+\begin{corollary}\label{cor:disjoint}
+If $P$ is a set of $30$ points in general position with $c(P)=9{,}726$,
+then $h(P)=69$. Hence no set of $30$ points simultaneously minimizes
+the number of crossings and maximizes the number of halving lines.
+\end{corollary}
+
+\begin{proof}
+Write $F_j(P)=\sum_{s=0}^j e_s(P)$ and $h=h(P)$. The bound of
+Aichholzer et al.~\cite{AGOR}, in the form given in
+\cite[Eq.~(2)]{ACFLS}, specializes to
+\begin{equation}\label{eq:edge}
+ F_j(P)\ge 3\binom{j+2}{2}+3\binom{j-8}{2}=F_j(A)
+ \qquad (0\le j\le12),
+\end{equation}
+where $\binom{t}{2}=0$ for $t<2$. The equality follows by summing
+the first row of counts in Table~\ref{tab:counts}. In particular,
+$F_{12}(P)\ge291$.
+
+Corollary~1 of \'Abrego et al.~\cite{ACFLS}, applied with $k=14$,
+gives $h\le e_{13}(P)$. To apply their result on simple allowable
+sequences, one may perturb $P$ to remove parallel lines through
+distinct pairs while preserving all orientation signs. Ordering the
+projections of the perturbed points onto a rotating line then gives
+a simple allowable sequence with the same $s$-edge counts. Thus
+\begin{equation}\label{eq:twoh}
+ 2h\le e_{13}(P)+e_{14}(P)=435-F_{12}(P)\le144.
+\end{equation}
+
+Put $\delta_j=F_j(P)-F_j(A)$. The weights $w_s=s(28-s)$ in
+\eqref{eq:cross} satisfy $w_{s+1}-w_s=27-2s$. Since
+$\delta_{14}=0$ and $\delta_{13}=69-h$, summation by parts yields
+\begin{equation}\label{eq:delta}
+ c(P)-c(A)=69-h+\sum_{j=0}^{12}(27-2j)\delta_j.
+\end{equation}
+Suppose now that $c(P)=c(A)$. The sum equals $h-69\le3$
+by \eqref{eq:twoh}, and its $\delta_j$ are nonnegative integers
+by \eqref{eq:edge}. The smallest coefficient
+is $3$, attained only at $j=12$. A positive sum would therefore force
+$h=72$ and $\delta_{12}=1$. Then \eqref{eq:twoh} would give
+\mbox{$144\le435-292=143$}, a contradiction. Hence $h=69$.
+The set $B$ of Theorem~\ref{thm:main} has one more halving line.
+\end{proof}
+
+\paragraph{Comparison of the two configurations.}
+Equation~\eqref{eq:delta} explains how $B$ can have both more crossings and more
+halving lines than $A$. For $P=B$, the only nonzero differences
+$\delta_j$ with $j\le12$ are
+$\delta_9=\delta_{10}=\delta_{11}=1$ and $\delta_{12}=4$. Thus
+\[
+ c(B)-c(A)=-1+9+7+5+3\cdot4=32.
+\]
+The change in the halving count contributes $-1$, while the four
+changes at lower indices contribute $33$ in total.
+
+\medskip
+\noindent{\small\textbf{Data and verification code.}
+\href{https://github.com/Fidenza-Labs/halving-lines-counterexample}
+{\texttt{github.com/Fidenza-Labs/halving-lines-counterexample}}\par}
+
+\medskip
+\noindent{\small\textbf{Use of artificial intelligence.}
+Anthony Salmaci selected the 30-point case and directed the project. OpenAI Codex reviewed the literature, developed and ran the search that produced $B$, wrote the verification programs, and drafted the mathematical argument and manuscript.\par}
+
+\newpage
+\appendix
+\section{Coordinates of the two configurations}\label{app:points}
+In Table~\ref{tab:points} the labels refer to each set separately.
+For example, the directed line from $B_1$ to $B_2$ has
+$D_{12k}=2804(10000-x_k)-3604y_k$. This expression is positive
+precisely for
+\[
+ k\in\{4,6,7,10,11,15,16,17,18,23,24,25,28,30\}.
+\]
+The other fourteen points lie on the opposite side, so $B_1B_2$
+is a halving edge.
+
+\begin{table}[h!]
+\centering
+\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}r rr rr @{\hspace{26pt}}r rr rr@{}}
+\hline
+ &\multicolumn{2}{c}{$A_i$}&\multicolumn{2}{c}{$B_i$}&
+ &\multicolumn{2}{c}{$A_i$}&\multicolumn{2}{c}{$B_i$}\\
+$i$ & $x$ & $y$ & $x$ & $y$ & $i$ & $x$ & $y$ & $x$ & $y$\\
+\hline
+1 & 590 & 1274 & 10000 & 0 & 16 & 504 & 1467 & 3652 & 3427 \\
+2 & 651 & 1222 & 6396 & 2804 & 17 & 465 & 1536 & 3645 & 3760 \\
+3 & 671 & 1247 & 6253 & 2917 & 18 & 580 & 1334 & 3216 & 3036 \\
+4 & 706 & 1225 & 6112 & 3019 & 19 & 454 & 1556 & 3028 & 6114 \\
+5 & 771 & 1243 & 5825 & 3260 & 20 & 473 & 1521 & 3455 & 5586 \\
+6 & 974 & 1232 & 5727 & 3308 & 21 & 667 & 1250 & 3609 & 5264 \\
+7 & 1391 & 1234 & 5666 & 3332 & 22 & 599 & 1218 & 3219 & 5833 \\
+8 & 720 & 1230 & 5149 & 3830 & 23 & 607 & 1168 & 3421 & 3369 \\
+9 & 1474 & 1234 & 5277 & 3704 & 24 & 544 & 1102 & 2791 & 2740 \\
+10 & 1190 & 1236 & 5007 & 3781 & 25 & 442 & 852 & 2300 & 2204 \\
+11 & 613 & 1173 & 4521 & 3598 & 26 & 149 & 295 & 2784 & 6419 \\
+12 & 622 & 1268 & 3569 & 5467 & 27 & 31 & 60 & 2875 & 6298 \\
+13 & 590 & 1281 & 4264 & 4652 & 28 & 532 & 1067 & 1463 & 1430 \\
+14 & 585 & 1329 & 3623 & 5201 & 29 & 0 & 0 & 0 & 10000 \\
+15 & 540 & 1388 & 4087 & 4390 & 30 & 74 & 143 & 0 & 0 \\
+\hline
+\end{tabular*}
+\caption{Integer coordinates of $A$ and $B$. The data for $A$ are from~\cite{C}.}
+\label{tab:points}
+\end{table}
+
+\begingroup
+\small
+\begin{thebibliography}{6}
+\setlength{\itemsep}{3pt}
+\bibitem{ACFLS}
+B.~M. \'Abrego, M.~Cetina, S.~Fern\'andez-Merchant, J.~Lea\~nos
+and G.~Salazar.
+On $(\le k)$-edges, crossings, and halving lines of geometric drawings of $K_n$.
+\href{https://doi.org/10.1007/s00454-012-9403-y}{\emph{Discrete Comput. Geom.}
+\textbf{48} (2012), 192--215}.
+\href{https://arxiv.org/abs/1102.5065}{arXiv:1102.5065}.
+\bibitem{AGOR}
+O.~Aichholzer, J.~Garc\'ia, D.~Orden and P.~Ramos.
+New lower bounds for the number of $(\le k)$-edges and the rectilinear crossing
+number of $K_n$.
+\href{https://doi.org/10.1007/s00454-007-1325-8}{\emph{Discrete Comput. Geom.}
+\textbf{38} (2007), 1--14}.
+\bibitem{CHLV}
+M.~Cetina, C.~Hern\'andez-V\'elez, J.~Lea\~nos and C.~Villalobos.
+Point sets that minimize $(\le k)$-edges, 3-decomposable drawings, and the
+rectilinear crossing number of $K_{30}$.
+\href{https://doi.org/10.1016/j.disc.2011.03.030}{\emph{Discrete Math.}
+\textbf{311} (2011), 1646--1657}.
+\bibitem{C}
+R.~Chappell.
+\href{https://github.com/rhyschappell/rcn-records/blob/main/records/n030.asc}
+{\texttt{rcn-records}, file \texttt{records/n030.asc}}.
+GitHub repository, coordinates for $K_{30}$.
+\bibitem{RL}
+J.~Rodrigo and M.~D. L\'opez.
+An improvement of the lower bound on the maximum number of halving lines
+in planar sets with 32 points.
+\href{https://doi.org/10.1016/j.endm.2018.06.052}{\emph{Electron. Notes Discrete Math.}
+\textbf{68} (2018), 305--310}.
+\bibitem{RLMA}
+J.~Rodrigo, M.~L\'opez, D.~Magistrali and E.~Alonso.
+An improvement of the lower bound on the maximum number of halving lines
+for sets in the plane with an odd number of points.
+\href{https://doi.org/10.3390/axioms14010062}{\emph{Axioms}
+\textbf{14} (2025), article 62}.
+\end{thebibliography}
+\endgroup
+\end{document}

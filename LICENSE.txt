@@ -1,0 +1,14 @@
+Copyright (c) 2026 Anthony Salmaci
+
+The paper and its LaTeX source, the original explanatory material, and the
+original contributions to the accompanying data are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+The Python programs and tests are licensed under the MIT License.
+See LICENSE-MIT.txt for the full terms.
+
+These licenses apply only to the author's contributions. Material credited
+to others retains its original terms. The coordinates for configuration A
+come from Rhys Chappell's rcn-records archive.
+https://github.com/rhyschappell/rcn-records/blob/main/records/n030.asc
