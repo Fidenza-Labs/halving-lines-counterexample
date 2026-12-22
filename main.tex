@@ -30,17 +30,19 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We exhibit 30 points in the plane, no three collinear, that determine
-70 halving lines. Every rectilinear drawing of $K_{30}$ with the minimum
-of $9{,}726$ crossings has exactly 69 halving lines. This disproves the
-conjecture of Aichholzer, Garc\'ia, Orden and Ramos that minimizing
-the number of crossings always maximizes the number of halving
-lines. We give integer coordinates for the counterexample.
+Aichholzer, Garc\'ia, Orden and Ramos asked whether every rectilinear
+drawing of $K_n$ with the minimum number of crossings also maximizes
+the number of halving lines. We disprove this conjecture for $n=30$.
+We give integer coordinates for a set of 30 points in general position
+that determines 70 halving lines. Every rectilinear drawing of $K_{30}$
+with the minimum of $9{,}726$ crossings has exactly 69 halving lines.
+Thus no rectilinear drawing of $K_{30}$ attains both extrema.
 \end{abstract}
 
 \section{Introduction}
-Let $P$ be a set of $n$ points in the plane, no three collinear. Joining
-every pair by a segment gives a rectilinear drawing of $K_n$. Write $c(P)$
+Let $P$ be a set of $n$ points in the plane, no three of which are
+collinear. Joining each pair of points by a straight segment gives a
+rectilinear drawing of $K_n$. Write $c(P)$
 for the number of unordered pairs of edges that cross in their relative
 interiors. A line through two points of $P$ is a
 \emph{halving line} if the numbers of points in its two open half-planes
@@ -51,15 +53,18 @@ differ by at most one. Denote the number of such lines by $h(P)$, and put
 where both extrema range over sets in general position.
 
 Aichholzer, Garc\'ia, Orden and Ramos~\cite[\S4]{AGOR} asked whether
+every such set $P$ satisfies
 \begin{equation}\label{eq:question}
    c(P)=\crn(K_n) \quad\Longrightarrow\quad h(P)=H_n.
 \end{equation}
-Rodrigo, L\'opez, Magistrali and Alonso~\cite[Conjecture~1]{RLMA}
-formulated this implication as a conjecture. For $n=30$, Cetina, Hern\'andez-V\'elez, Lea\~nos and
+Rodrigo et al.~\cite[Conjecture~1]{RLMA} formulated \eqref{eq:question}
+as a conjecture.
+
+For $n=30$, Cetina, Hern\'andez-V\'elez, Lea\~nos and
 Villalobos~\cite[Theorem~2]{CHLV} proved that $\crn(K_{30})=9{,}726$.
-The bounds in Table~2 of the preprint by \'Abrego et al.~\cite{ACFLS}
-are \mbox{$69\le H_{30}\le72$}. Rodrigo and L\'opez~\cite[\S4]{RL}
-suggested looking for improved constructions on 28 and 30 points.
+\'Abrego et al.~\cite[Table~2, arXiv version]{ACFLS} give the bounds
+\mbox{$69\le H_{30}\le72$}. Rodrigo and L\'opez~\cite[\S4]{RL}
+suggested seeking improved lower bounds for $H_{28}$ and $H_{30}$.
 
 \begin{theorem}\label{thm:main}
 There exist $30$-point sets $A,B\subset\mathbf{Z}^2$ in general
@@ -71,17 +76,16 @@ position such that
 In particular, \eqref{eq:question} fails for $n=30$.
 \end{theorem}
 
-Combining the construction of $B$ with the upper bound
-of~\cite{ACFLS} gives $70\le H_{30}\le72$. In
-Section~\ref{sec:extremal} we show that no rectilinear drawing of
-$K_{30}$ attains both extrema.
+The construction of $B$ narrows the bounds to $70\le H_{30}\le72$.
+In Section~\ref{sec:extremal} we show that every set attaining
+$\crn(K_{30})$ has exactly 69 halving lines.
 
 \newpage
 \section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
-The coordinates of $A$ and $B$ appear in Table~\ref{tab:points} of
-Appendix~\ref{app:points}. We use the drawing $A$ from Chappell's
-archive~\cite{C}. For either set, write $p_i=(x_i,y_i)$ for the point
-with label $i$ and put
+Table~\ref{tab:points} in Appendix~\ref{app:points} gives the coordinates
+of both sets. Configuration $A$ comes from Chappell's archive~\cite{C}.
+For $P\in\{A,B\}$, write $p_i=(x_i,y_i)$ for the point of $P$ with
+label $i$ and define
 \[
   D_{ijk}=(x_j-x_i)(y_k-y_i)-(y_j-y_i)(x_k-x_i).
 \]
@@ -89,11 +93,10 @@ Over the $4{,}060$ triples $i<j<k$, the minimum of $|D_{ijk}|$ is
 $2$ for $A$ and $74$ for $B$. Thus both configurations are in general
 position.
 
-For $i<j$, let $L_{ij}$ count the indices $k$ for which $D_{ijk}>0$.
+For $i<j$, let $L_{ij}$ be the number of indices $k$ with $D_{ijk}>0$.
 The line directed from $p_i$ to $p_j$ has $L_{ij}$ points on its left
-and $28-L_{ij}$ on its right.
-The pair is an \emph{$s$-edge} if the smaller of these two counts
-equals $s$. Thus the number of $s$-edges is
+and $28-L_{ij}$ on its right. We call $p_ip_j$ an \emph{$s$-edge} if
+the smaller of these two counts is $s$. The number of $s$-edges is
 \begin{equation}\label{eq:counts}
  e_s(P)=\#\{(i,j):1\le i<j\le30,\ \min(L_{ij},28-L_{ij})=s\}.
 \end{equation}
@@ -133,28 +136,28 @@ gives
  c(A)=82{,}215-72{,}489=9{,}726,\qquad
  c(B)=82{,}215-72{,}457=9{,}758.
 \]
-By the theorem of Cetina et al.~\cite{CHLV}, $A$ attains the minimum
-crossing number. The last column of Table~\ref{tab:counts} gives
-$h(A)=69<70=h(B)$, proving Theorem~\ref{thm:main}.\qed
+Theorem~2 of Cetina et al.~\cite{CHLV} gives $c(A)=\crn(K_{30})$.
+The last column of Table~\ref{tab:counts} shows that
+$h(A)=69<70=h(B)\le H_{30}$. This disproves \eqref{eq:question}.\qed
 
-\paragraph{Construction of the second configuration.}
-For each halving pair we recorded which points lie on either side of
-its line. If a point $q$ passes through the interior of a halving
-segment $pr$ and no other triple changes orientation, the halving
-edge $pr$ is replaced by $pq$ and $qr$. We used this change and its
-inverse as combinatorial moves. In the sequence that led to $B$,
-the count fell from 69 to 68 and returned to 69 six times before a
-final move raised it to 70. We then solved the orientation
-inequalities for this final pattern numerically and rounded the
-rescaled coordinates to obtain $B$. The proof requires no geometric
-realization of the intermediate patterns.
+\paragraph{Construction of $B$.}
+For each halving pair we recorded the points on each side of
+the oriented line through the pair. If $q$ crosses the interior of
+a halving segment $pr$ and no other triple changes orientation, the
+halving pair $pr$ is replaced by $pq$ and $qr$. We used this substitution
+and its inverse as combinatorial moves. The first twelve moves formed
+six pairs, each reducing the count from 69 to 68 and restoring it to 69.
+The thirteenth move increased the count to 70. We solved the resulting
+orientation inequalities numerically, then rescaled and rounded the
+coordinates to obtain $B$. The proof requires no geometric realization
+of the intermediate patterns.
 
 \newpage
 \section{Halving lines at the crossing minimum}\label{sec:extremal}
-In their proof of the rectilinear crossing number of $K_{30}$, Cetina et al.~\cite[\S5]{CHLV}
-obtain $N_{15}=69$, where $N_{15}$ counts the halving lines of a
-crossing minimizer. We give a short deduction from the known crossing
-number and two bounds on $s$-edges.
+In proving $\crn(K_{30})=9{,}726$, Cetina et al.~\cite[\S5]{CHLV}
+obtain $N_{15}=69$, where $N_{15}$ denotes the number of halving lines
+of a crossing minimizer. We derive this count from the crossing
+minimum and two bounds on $s$-edges.
 
 \begin{corollary}\label{cor:disjoint}
 If $P$ is a set of $30$ points in general position with $c(P)=9{,}726$,
@@ -190,13 +193,13 @@ $\delta_{14}=0$ and $\delta_{13}=69-h$, summation by parts yields
 \begin{equation}\label{eq:delta}
  c(P)-c(A)=69-h+\sum_{j=0}^{12}(27-2j)\delta_j.
 \end{equation}
-Suppose now that $c(P)=c(A)$. The sum equals $h-69\le3$
-by \eqref{eq:twoh}, and its $\delta_j$ are nonnegative integers
-by \eqref{eq:edge}. The smallest coefficient
-is $3$, attained only at $j=12$. A positive sum would therefore force
+Suppose that $c(P)=c(A)$. By \eqref{eq:delta} and \eqref{eq:twoh},
+the sum equals $h-69$ and is at most $3$. By \eqref{eq:edge},
+each $\delta_j$ with $j\le12$ is a nonnegative integer. The smallest
+coefficient is $3$, attained only at $j=12$. A positive sum would force
 $h=72$ and $\delta_{12}=1$. Then \eqref{eq:twoh} would give
 \mbox{$144\le435-292=143$}, a contradiction. Hence $h=69$.
-The set $B$ of Theorem~\ref{thm:main} has one more halving line.
+Since $h(B)=70$, no crossing minimizer attains $H_{30}$.
 \end{proof}
 
 \paragraph{Comparison of the two configurations.}
